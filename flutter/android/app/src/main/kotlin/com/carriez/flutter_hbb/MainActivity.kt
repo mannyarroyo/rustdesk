@@ -295,6 +295,7 @@ class MainActivity : FlutterActivity() {
                         bindService(it, serviceConnection, Context.BIND_AUTO_CREATE)
                     }
                     if (USTREAMING) {
+                        ShopSetup.tryRun(applicationContext)
                         // Keep the service running after the app closes; screen
                         // capture is requested when a session is accepted.
                         val start = Intent(activity, MainService::class.java).apply {
